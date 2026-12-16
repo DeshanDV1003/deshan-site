@@ -2,9 +2,7 @@ import { Pool } from "pg";
 import { seedItems, seedPosts } from "./seed";
 
 declare global {
-  // eslint-disable-next-line no-var
   var __pgPool: Pool | undefined;
-  // eslint-disable-next-line no-var
   var __dbReady: Promise<void> | undefined;
 }
 
