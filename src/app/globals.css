@@ -321,3 +321,12 @@ a.contact-line:hover { color: var(--text); }
 .muted { color: var(--muted); }
 .login { max-width: 380px; margin: 4rem auto; }
 @media (max-width: 700px) { .editor .row3 { grid-template-columns: 1fr; } .table { font-size: .82rem; } }
+
+/* ---------- mentoring ---------- */
+.mentor-intro { max-width: 760px; color: var(--muted); font-size: 1.05rem; margin: -1rem 0 2rem; }
+.mentor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.1rem; margin-bottom: 1.2rem; }
+.mentor .m-icon { font-size: 1.7rem; }
+.mentor h3 { font-size: 1.05rem; margin: .5rem 0 .4rem; }
+.mentor p { color: var(--muted); font-size: .93rem; }
+.topics h3 { font-size: 1.05rem; }
+.topics:hover { transform: none; }

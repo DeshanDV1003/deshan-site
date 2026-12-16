@@ -37,7 +37,7 @@ export default async function Home() {
     <main>
       <section className="hero" id="home">
         <div className="hero-text reveal">
-          <p className="eyebrow"><span className="dot" />Open to opportunities · Colombo, Sri Lanka</p>
+          <p className="eyebrow"><span className="dot" />Engineer · Team lead · Mentor · Colombo, Sri Lanka</p>
           <h1>Hi, I&apos;m <span className="grad">Deshan Vimukthi</span></h1>
           <h2 className="role">I&apos;m a <Typed /></h2>
           <p className="lead">Software Engineer building enterprise ERP, HRIS, POS and SFA systems with C#, .NET and SQL Server — for clients including LAUGFS Holdings and CBL Group. First Class graduate in Software Engineering.</p>
@@ -159,6 +159,32 @@ export default async function Home() {
         </div>
       </section>
 
+
+      <section className="section" id="mentoring">
+        <p className="kicker reveal">Giving back</p>
+        <h2 className="heading reveal">Mentoring &amp; <span className="grad">teaching</span></h2>
+        <div className="mentor-intro reveal">
+          <p>I enjoy helping people grow as engineers. At work I lead and support a team; at university I led student communities. Now I&apos;m bringing what I&apos;ve learned in industry into the classroom through lecturing, guest sessions and one-to-one mentoring.</p>
+        </div>
+        <div className="mentor-grid">
+          <div className="card mentor reveal"><span className="m-icon">👥</span><h3>Leading a team</h3>
+            <p>At Altus Vera I contribute to project management and team leadership: planning work, reviewing code and helping teammates ship the restaurant, pharmacy, HRIS and LMS products.</p></div>
+          <div className="card mentor reveal"><span className="m-icon">🎤</span><h3>Lecturing &amp; guest sessions</h3>
+            <p>I teach practical software engineering from real projects: how enterprise systems are designed, built, deployed and supported in production.</p></div>
+          <div className="card mentor reveal"><span className="m-icon">🧭</span><h3>Student leadership</h3>
+            <p>President of the CompuVate Association, Chief Technical Lead of the Software Engineering Students Association and Secretary of the IEEE Student Branch at NSBM: organising events, competitions and learning sessions for fellow students.</p></div>
+          <div className="card mentor reveal"><span className="m-icon">💡</span><h3>Career advice</h3>
+            <p>From intern to Software Engineer in under two years, while graduating with First Class Honours. I share what worked: building a portfolio, preparing for interviews and growing in your first job.</p></div>
+        </div>
+        <div className="card topics reveal">
+          <h3>Topics I can teach or mentor on</h3>
+          <div className="chips">
+            {[".NET & C# for enterprise apps", "SQL Server & database design", "REST API design", "ERP, POS & HRIS systems", "Building with AI models", "Local & on-device AI", "Full-stack TypeScript & React", "Cloud deployment (Azure, AWS)", "Git & team workflows", "Agile & project management", "From student to software engineer", "Interview preparation"].map((t) => <span key={t}>{t}</span>)}
+          </div>
+          <a href="#contact" className="btn" style={{ marginTop: "1.4rem" }}>Invite me to speak or mentor →</a>
+        </div>
+      </section>
+
       {posts.length > 0 && (
         <section className="section" id="blog">
           <div className="section-head">
@@ -180,7 +206,7 @@ export default async function Home() {
         <div className="contact-info reveal">
           <p className="kicker">Contact</p>
           <h2 className="heading">Let&apos;s build something <span className="grad">together</span></h2>
-          <p>Open to Software Engineer roles — on-site, hybrid or remote. The fastest way to reach me is email.</p>
+          <p>Open to Software Engineer roles, guest lectures, workshops and mentoring, on-site, hybrid or remote. The fastest way to reach me is email.</p>
           <a className="contact-line" href="mailto:deshanvimukthi482@gmail.com"><Mail />deshanvimukthi482@gmail.com</a>
           <a className="contact-line" href="tel:+94766057528">📞 (+94) 76 605 7528</a>
           <p className="contact-line">📍 Colombo, Sri Lanka</p>

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 const links = [
   ["/#about", "About"], ["/#experience", "Experience"], ["/#skills", "Skills"], ["/#projects", "Projects"],
-  ["/#community", "Community"], ["/blog", "Blog"], ["/#contact", "Contact"],
+  ["/#community", "Community"], ["/#mentoring", "Mentoring"], ["/blog", "Blog"], ["/#contact", "Contact"],
 ];
 
 export default function Header() {

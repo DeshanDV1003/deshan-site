@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const roles = ["Software Engineer", ".NET Developer", "ERP Systems Engineer", "MLOps & AI Enthusiast"];
+const roles = ["Software Engineer", ".NET Developer", "ERP Systems Engineer", "MLOps & AI Enthusiast", "Team Lead & Mentor"];
 
 export default function Typed() {
   const [text, setText] = useState(roles[0]);
