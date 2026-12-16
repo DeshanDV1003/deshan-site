@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     type: "website", url: site, siteName: "Deshan De Silva",
     title: "Deshan Vimukthi De Silva — Software Engineer",
     description: "Software Engineer at TechXdoz and Altus Vera. .NET, SQL Server, REST APIs, Azure & AWS.",
-    images: [{ url: "/images/Deshan.png", width: 800, height: 800 }],
+    images: [{ url: "/og.jpg", width: 1200, height: 627, alt: "Deshan Vimukthi De Silva — Software Engineer" }],
   },
-  twitter: { card: "summary", title: "Deshan Vimukthi De Silva — Software Engineer", images: ["/images/Deshan.png"] },
+  twitter: { card: "summary_large_image", title: "Deshan Vimukthi De Silva — Software Engineer", images: ["/og.jpg"] },
   icons: { icon: "/images/Deshan.png" },
 };
 
