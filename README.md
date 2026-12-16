@@ -23,3 +23,13 @@ Tables are created and seeded automatically on first request.
 npm install
 npm run dev
 ```
+
+## Updating content from the repo
+
+Experience, projects and achievements live in `src/lib/seed.ts`. On each deploy the site syncs that file into Postgres:
+
+- **Add** an entry, push, and it appears on the live site.
+- **Edit** an entry, raise its `rev` number (for example `rev: 2` to `rev: 3`), and push. The new text replaces the live copy.
+- Entries you delete in `/admin` stay deleted.
+
+You can also edit everything directly at `/admin` without a deploy.

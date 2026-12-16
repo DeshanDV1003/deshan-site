@@ -9,6 +9,8 @@ type SeedItem = {
   link?: string;
   icon?: string;
   sort: number;
+  /** Bump this after editing an entry to push the new text to the live database. */
+  rev?: number;
 };
 
 export const seedItems: SeedItem[] = [
@@ -16,9 +18,9 @@ export const seedItems: SeedItem[] = [
   { section: "experience", sort: 1, title: "Software Engineer", subtitle: "TechXdoz (Pvt) Ltd · Colombo · Hybrid", period: "Oct 2026 — Present",
     body: "Design, develop and maintain enterprise ERP, HRIS, POS and SFA systems, including financial modules such as Bank Reconciliation.\nIntegrate REST APIs, optimise SQL Server databases and troubleshoot production issues.\nManage IIS application servers, deploy updates, contribute to code reviews and maintain documentation.",
     tags: ["C#", "ASP.NET", ".NET", "SQL Server", "IIS", "REST APIs"] },
-  { section: "experience", sort: 2, title: "Software Engineer (Part-time)", subtitle: "Altus Vera · Colombo · Hybrid", period: "Oct 2026 — Present",
-    body: "Work on MLOps and cybersecurity-related software engineering tasks.\nContribute to project management and team leadership.",
-    tags: ["MLOps", "Cybersecurity", "Project Management"] },
+  { section: "experience", sort: 2, rev: 2, title: "Software Engineer (Part-time)", subtitle: "Altus Vera · Colombo · Hybrid", period: "Oct 2026 — Present",
+    body: "Build Altus Vera's product suite — Restaurant POS & ERP (Altus Dine), Pharmacy POS & ERP, HRIS and LMS — as full-stack TypeScript systems on Node.js, React and PostgreSQL.\nIntegrate cloud AI models (Anthropic Claude, Google Gemini) and local models (on-device Tesseract OCR) into these products: prescription and invoice reading, an ERP copilot and an AI HR assistant.\nWork on MLOps and cybersecurity-related engineering, and contribute to project management and team leadership.",
+    tags: ["TypeScript", "Node.js", "React", "PostgreSQL", "Claude", "Gemini", "Local models", "MLOps"] },
   { section: "experience", sort: 3, title: "Associate Software Engineer", subtitle: "TechXdoz (Pvt) Ltd", period: "Jan 2026 — Oct 2026",
     body: "Built and enhanced ERP, HRIS, POS and SFA modules; developed Bank Reconciliation and other financial features.\nWorked with C#, ASP.NET, .NET, SQL Server, Java Spring Boot, IIS, REST APIs, Git, Azure, AWS and Docker." },
   { section: "experience", sort: 4, title: "Junior Software Engineer", subtitle: "TechXdoz (Pvt) Ltd", period: "Aug 2025 — Jan 2026",
@@ -29,6 +31,19 @@ export const seedItems: SeedItem[] = [
     body: "Contributed to ERP, HRIS, POS and SFA applications — feature implementation, debugging, database tasks, testing and bug fixing." },
 
   // ---- projects ----
+  // Current Altus Vera products (shown first)
+  { section: "project", sort: -4, icon: "🍽️", title: "Altus Dine — Restaurant POS & ERP", subtitle: "Altus Vera · Current",
+    body: "Enterprise restaurant POS and ERP: kitchen stock and recipes (BOM), multi-outlet procurement, table QR ordering and online booking, customer and staff mobile apps, and an AI copilot for sales forecasts, prep lists and loss signals.",
+    tags: ["Fastify", "Prisma", "PostgreSQL", "Redis", "Socket.IO", "React", "Expo", "Claude AI"] },
+  { section: "project", sort: -3, icon: "💊", title: "Pharmacy POS & ERP", subtitle: "Altus Vera · Current", link: "https://www.altusvera.com",
+    body: "AI reads WhatsApp prescription photos and supplier invoices, matches each line to stock, and the pharmacist confirms. Includes days-based dose quotes, oldest-batch picking, live shift control and a trilingual ERP (English, Tamil, Sinhala), with a backup reader if the main AI model is busy.",
+    tags: ["Node.js", "Express", "PostgreSQL", "React", "Claude", "Gemini", "Tesseract OCR (local)"] },
+  { section: "project", sort: -2, icon: "🧑‍💼", title: "Altus Vera HRIS", subtitle: "Altus Vera · Current",
+    body: "Human resources information system with an AI HR assistant and AI-drafted HR letters, Excel import/export, and SQL Server integration.",
+    tags: ["Express", "React", "PostgreSQL", "SQL Server", "Claude AI"] },
+  { section: "project", sort: -1, icon: "🎓", title: "Altus Vera LMS", subtitle: "Altus Vera · Current",
+    body: "Learning management system for training programmes and courses, with analytics dashboards and support for PostgreSQL, SQL Server, MySQL and SQLite.",
+    tags: ["Express", "React", "Knex", "PostgreSQL", "SQL Server"] },
   { section: "project", sort: 1, icon: "🏢", title: "Enterprise ERP Systems", subtitle: "Professional",
     body: "ERP modules for LAUGFS Holdings and CBL Group — enhancements, bug fixes and performance optimisation.", tags: ["C#", "ASP.NET", "SQL Server"] },
   { section: "project", sort: 2, icon: "🛒", title: "POS, SFA & HRIS Systems", subtitle: "Professional",

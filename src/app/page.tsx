@@ -9,10 +9,10 @@ export const revalidate = 60;
 
 const skills: [string, string, string[]][] = [
   ["⌨️", "Languages", ["C#", "Java", "JavaScript", "TypeScript", "C++", "C"]],
-  ["🧱", "Frameworks", [".NET Core", "ASP.NET", "Blazor", "React", "React Native", "Spring Boot", "Node.js", "Express.js"]],
+  ["🧱", "Frameworks", [".NET Core", "ASP.NET", "Blazor", "React", "React Native", "Expo", "Spring Boot", "Node.js", "Express.js", "Fastify", "Next.js"]],
   ["🗄️", "Databases", ["SQL Server", "MySQL", "PostgreSQL", "MongoDB", "SQLite"]],
   ["☁️", "Cloud & DevOps", ["Azure", "AWS", "Docker", "IIS", "Git", "GitHub", "Bitbucket"]],
-  ["🛡️", "MLOps & Security", ["MLOps", "Cybersecurity", "AI Agents"]],
+  ["🤖", "AI & MLOps", ["Claude API", "Gemini API", "Local models", "OCR (Tesseract)", "AI Agents", "MLOps", "Cybersecurity"]],
   ["✅", "Testing", ["Manual Testing", "Automation Testing", "Postman", "JMeter"]],
   ["🏢", "Domains", ["ERP", "HRIS", "POS", "SFA", "Bank Reconciliation"]],
   ["🤝", "Ways of working", ["Agile", "Project Management", "Team Leadership", "Business Analysis", "Figma"]],
@@ -72,7 +72,7 @@ export default async function Home() {
           <h2 className="heading">Turning business requirements into <span className="grad">reliable software</span></h2>
           <p>I design, develop and maintain enterprise software — ERP, HRIS, POS and Sales Force Automation systems. I work with cross-functional teams to analyse business requirements, implement scalable features and improve system performance.</p>
           <p>My day-to-day includes financial modules such as Bank Reconciliation, REST API integration, SQL Server optimisation, production troubleshooting, IIS server administration, deployments, code reviews and technical documentation.</p>
-          <p>Alongside my role at TechXdoz, I work part-time at Altus Vera on MLOps and cybersecurity-related engineering, with a growing focus on AI agents.</p>
+          <p>Alongside my role at TechXdoz, I work part-time at Altus Vera building its product suite: a restaurant POS &amp; ERP, a pharmacy POS &amp; ERP, an HRIS and an LMS. There I integrate AI models such as Anthropic Claude and Google Gemini, alongside local models like on-device OCR, to automate work such as reading prescriptions and invoices, and I contribute to MLOps and cybersecurity.</p>
         </div>
       </section>
 

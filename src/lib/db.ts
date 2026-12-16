@@ -63,23 +63,42 @@ create table if not exists page_views (
 );
 `;
 
+/**
+ * Syncs src/lib/seed.ts into the database on every deploy, so editing the repo updates the site:
+ * - a seed entry seen for the first time is inserted (unless an identical title already exists);
+ * - raising an entry's `rev` pushes its new text over the database row;
+ * - entries you delete in /admin stay deleted (their key is remembered in seed_applied).
+ */
 async function init() {
   const db = pool();
   await db.query(schema);
-  const { rows } = await db.query("select count(*)::int as n from items");
-  if (rows[0].n === 0) {
-    for (const it of seedItems) {
-      await db.query(
-        "insert into items(section,title,subtitle,period,body,tags,link,icon,sort) values($1,$2,$3,$4,$5,$6,$7,$8,$9)",
-        [it.section, it.title, it.subtitle ?? "", it.period ?? "", it.body ?? "", it.tags ?? [], it.link ?? "", it.icon ?? "", it.sort]
-      );
+  await db.query("create table if not exists seed_applied (key text primary key, rev int not null default 1)");
+  const applied = new Map<string, number>(
+    (await db.query("select key, rev from seed_applied")).rows.map((r) => [r.key, r.rev])
+  );
+
+  for (const it of seedItems) {
+    const key = `item:${it.section}:${it.title}`;
+    const rev = it.rev ?? 1;
+    const seen = applied.get(key);
+    if (seen !== undefined && seen >= rev) continue;
+    const vals = [it.section, it.title, it.subtitle ?? "", it.period ?? "", it.body ?? "", it.tags ?? [], it.link ?? "", it.icon ?? "", it.sort];
+    const existing = await db.query("select id from items where section=$1 and title=$2 limit 1", [it.section, it.title]);
+    if (existing.rows.length && seen !== undefined) {
+      await db.query("update items set subtitle=$3,period=$4,body=$5,tags=$6,link=$7,icon=$8,sort=$9 where id=$10", [...vals, existing.rows[0].id]);
+    } else if (!existing.rows.length && seen === undefined) {
+      await db.query("insert into items(section,title,subtitle,period,body,tags,link,icon,sort) values($1,$2,$3,$4,$5,$6,$7,$8,$9)", vals);
+    } else if (existing.rows.length && rev > 1) {
+      await db.query("update items set subtitle=$3,period=$4,body=$5,tags=$6,link=$7,icon=$8,sort=$9 where id=$10", [...vals, existing.rows[0].id]);
     }
+    await db.query("insert into seed_applied(key, rev) values($1,$2) on conflict (key) do update set rev=$2", [key, rev]);
   }
-  const p = await db.query("select count(*)::int as n from posts");
-  if (p.rows[0].n === 0) {
-    for (const post of seedPosts) {
-      await db.query("insert into posts(slug,title,excerpt,content) values($1,$2,$3,$4)", [post.slug, post.title, post.excerpt, post.content]);
-    }
+
+  for (const post of seedPosts) {
+    const key = `post:${post.slug}`;
+    if (applied.has(key)) continue;
+    await db.query("insert into posts(slug,title,excerpt,content) values($1,$2,$3,$4) on conflict (slug) do nothing", [post.slug, post.title, post.excerpt, post.content]);
+    await db.query("insert into seed_applied(key) values($1) on conflict do nothing", [key]);
   }
 }
 
