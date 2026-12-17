@@ -77,6 +77,7 @@ async function init() {
     (await db.query("select key, rev from seed_applied")).rows.map((r) => [r.key, r.rev])
   );
 
+  try {
   for (const it of seedItems) {
     const key = `item:${it.section}:${it.title}`;
     const rev = it.rev ?? 1;
@@ -85,11 +86,11 @@ async function init() {
     const vals = [it.section, it.title, it.subtitle ?? "", it.period ?? "", it.body ?? "", it.tags ?? [], it.link ?? "", it.icon ?? "", it.sort];
     const existing = await db.query("select id from items where section=$1 and title=$2 limit 1", [it.section, it.title]);
     if (existing.rows.length && seen !== undefined) {
-      await db.query("update items set subtitle=$3,period=$4,body=$5,tags=$6,link=$7,icon=$8,sort=$9 where id=$10", [...vals, existing.rows[0].id]);
+      await db.query("update items set subtitle=$1,period=$2,body=$3,tags=$4,link=$5,icon=$6,sort=$7 where id=$8", [...vals.slice(2), existing.rows[0].id]);
     } else if (!existing.rows.length && seen === undefined) {
       await db.query("insert into items(section,title,subtitle,period,body,tags,link,icon,sort) values($1,$2,$3,$4,$5,$6,$7,$8,$9)", vals);
     } else if (existing.rows.length && rev > 1) {
-      await db.query("update items set subtitle=$3,period=$4,body=$5,tags=$6,link=$7,icon=$8,sort=$9 where id=$10", [...vals, existing.rows[0].id]);
+      await db.query("update items set subtitle=$1,period=$2,body=$3,tags=$4,link=$5,icon=$6,sort=$7 where id=$8", [...vals.slice(2), existing.rows[0].id]);
     }
     await db.query("insert into seed_applied(key, rev) values($1,$2) on conflict (key) do update set rev=$2", [key, rev]);
   }
@@ -99,6 +100,9 @@ async function init() {
     if (applied.has(key)) continue;
     await db.query("insert into posts(slug,title,excerpt,content) values($1,$2,$3,$4) on conflict (slug) do nothing", [post.slug, post.title, post.excerpt, post.content]);
     await db.query("insert into seed_applied(key) values($1) on conflict do nothing", [key]);
+  }
+  } catch (e) {
+    console.error("seed sync failed", e);
   }
 }
 
